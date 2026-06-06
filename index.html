@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="theme-color" content="#E31E24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="DISCO - Promociones Financieras Junio 2026">
+<meta property="og:description" content="Todas las promociones bancarias de DISCO para Junio 2026. Descuentos de hasta 35%.">
+<meta property="og:type" content="website">
+<title>DISCO - Promociones Junio 2026</title>
+<style>
+
+  :root {
+    --disco-red: #E31E24;
+    --naranja: #FF6B00; --modo: #7B2D8E; --amex: #1A1F71;
+    --hipotecario: #0066B3; --supervielle: #00A650;
+    --patagonia: #003DA5; --bancor: #8B1A1A;
+  }
+  body { background: #f2f2f2; color: #1a1a1a; }
+  .main-header { background: linear-gradient(135deg, #E31E24 0%, #c41a1a 100%); color: #fff; box-shadow: 0 4px 20px rgba(227,30,36,0.25); }
+  .main-header .badge { background: rgba(255,255,255,0.2); }
+  .day-nav { background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.06); }
+  .day-nav a { color: #aaa; background: #f5f5f5; }
+  .day-nav a.has-promo { color: var(--disco-red); background: #fdeaea; }
+  .day-nav a:hover { background: #fce4e4; color: var(--disco-red); }
+  .day-header .day-badge { background: var(--disco-red); color: #fff; box-shadow: 0 2px 8px rgba(227,30,36,0.2); }
+  .day-header .day-info { color: #888; }
+  .promo-card { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.05); }
+  .promo-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 8px 28px rgba(0,0,0,0.08); }
+  .promo-card.naranja { border-left-color: var(--naranja); }
+  .promo-card.modo { border-left-color: var(--modo); }
+  .promo-card.amex { border-left-color: var(--amex); }
+  .promo-card.hipotecario { border-left-color: var(--hipotecario); }
+  .promo-card.supervielle { border-left-color: var(--supervielle); }
+  .promo-card.patagonia { border-left-color: var(--patagonia); }
+  .promo-card.bancor { border-left-color: var(--bancor); }
+  .brand-tag.naranja { background: var(--naranja); } .brand-tag.modo { background: var(--modo); }
+  .brand-tag.amex { background: var(--amex); } .brand-tag.hipotecario { background: var(--hipotecario); }
+  .brand-tag.supervielle { background: var(--supervielle); } .brand-tag.patagonia { background: var(--patagonia); }
+  .brand-tag.bancor { background: var(--bancor); }
+  .discount.naranja-c { color: var(--naranja); } .discount.modo-c { color: var(--modo); }
+  .discount.amex-c { color: var(--amex); } .discount.hipotecario-c { color: var(--hipotecario); }
+  .discount.supervielle-c { color: var(--supervielle); } .discount.patagonia-c { color: var(--patagonia); }
+  .discount.bancor-c { color: var(--bancor); }
+  .detail-row { color: #333; }
+  .exclusion-ref { color: #e65100; background: #fff3e0; }
+  .exclusion-ref:hover { background: #ffe0b2; }
+  .nx-table th { background: var(--naranja); color: #fff; }
+  .nx-table td { border-bottom: 1px solid #f0f0f0; }
+  .nx-table tr:nth-child(even) td { background: #fff8f0; }
+  .nx-table .pct { color: var(--naranja); }
+  .banks-grid .bank-chip { background: #f3e5f5; color: var(--modo); }
+  .special-banner { background: linear-gradient(135deg, var(--naranja), #ff8f00); color: #fff; box-shadow: 0 4px 20px rgba(255,107,0,0.2); }
+  .special-banner:hover { box-shadow: 0 6px 28px rgba(255,107,0,0.3); }
+  .always-on { background: linear-gradient(135deg, #fff3e0, #ffe8cc); border: 2px solid var(--naranja); box-shadow: 0 2px 12px rgba(255,107,0,0.08); }
+  .always-on:hover { box-shadow: 0 4px 20px rgba(255,107,0,0.12); }
+  .always-on h3 { color: var(--naranja); }
+  .always-on .highlight { background: var(--naranja); color: #fff; }
+  .warning-text { font-size: 0.73rem; color: #e65100; }
+  .pat-box { background: #e8eaf6; color: #333; }
+  .pat-box-alt { background: #c5cae9; }
+  .pat-box .pat-pct { color: var(--patagonia); }
+  .pat-box .pat-label { color: #666; }
+  .pat-box .pat-tope { color: #333; }
+  .amex-excl { margin-top: 8px; padding: 8px; background: #e8eaf6; border-radius: 8px; font-size: 0.7rem; color: var(--amex); }
+  .exclusions-section { background: #fff3e0; border: 1px solid #ffe0b2; }
+  .exclusions-section h3 { color: #e65100; }
+  .exclusions-section p { color: #bf360c; }
+  .no-promo { background: #fff; border-left-color: #e0e0e0; color: #bbb; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+  .no-promo .only-naranja { color: var(--naranja); font-weight: 600; }
+  .main-footer { color: #999; }
+  .main-footer .loc { font-weight: 700; color: var(--disco-red); }
+
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  .anim-card { animation: fadeInUp 0.5s ease both; }
+  .main-header { animation: slideDown 0.4s ease both; }
+
+  /* ===== HEADER ===== */
+  .main-header { padding: 24px 16px 16px; text-align: center; }
+  .main-header img {
+    height: 70px; width: 70px;
+    display: block; margin: 0 auto 6px;
+    border-radius: 50%; border: 3px solid #fff;
+    object-fit: cover; transition: transform 0.3s ease;
+  }
+  .main-header img:hover { transform: scale(1.05); }
+  .main-header .subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem); font-weight: 800;
+    opacity: 0.95; margin-top: 4px;
+  }
+  .main-header .badge {
+    display: inline-block; border-radius: 20px;
+    padding: 5px 16px; font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+    font-weight: 800; margin-top: 8px;
+  }
+
+  /* ===== NAV ===== */
+  .day-nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; justify-content: center; gap: 4px; padding: 8px 8px;
+  }
+  .day-nav a {
+    text-decoration: none; font-size: 0.72rem; font-weight: 700;
+    padding: 8px 8px; border-radius: 20px;
+    min-width: 40px; min-height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    flex: 1; max-width: 60px;
+    transition: all 0.25s ease; will-change: transform, background-color;
+  }
+  .day-nav a:hover { transform: translateY(-2px); }
+  .day-nav a:active { transform: scale(0.95); }
+
+  /* ===== MAIN ===== */
+  .main-content { width: 100%; max-width: 900px; margin: 0 auto; }
+
+  /* ===== DAY SECTIONS ===== */
+  .day-section { margin: 14px 10px; scroll-margin-top: 56px; }
+  .day-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .day-header .day-badge {
+    font-size: clamp(0.9rem, 3vw, 1.1rem); font-weight: 800;
+    padding: 7px 14px; border-radius: 12px;
+    text-transform: uppercase; letter-spacing: 1px; white-space: nowrap;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .day-header .day-badge:hover { transform: scale(1.03); }
+  .day-header .day-info { font-size: 0.75rem; }
+
+  /* ===== PROMO CARDS ===== */
+  .promo-cards-grid { display: flex; flex-direction: column; gap: 10px; }
+  .promo-card {
+    border-radius: 14px; padding: 14px; border-left: 5px solid #ccc;
+    overflow: hidden; transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
+  }
+  .promo-card:hover { transform: translateY(-3px); }
+
+  .promo-card .brand-tag {
+    display: inline-block; font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 3px 8px; border-radius: 6px; color: #fff; margin-bottom: 6px;
+    transition: transform 0.2s ease;
+  }
+  .brand-tag:hover { transform: scale(1.05); }
+
+  .promo-card .discount {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+    font-weight: 900; line-height: 1; margin-bottom: 4px;
+  }
+  .promo-card .promo-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 8px; }
+
+  .detail-row {
+    display: flex; gap: 5px; align-items: flex-start;
+    font-size: 0.78rem; margin-bottom: 4px;
+  }
+  .detail-row .icon { flex-shrink: 0; font-size: 0.82rem; width: 20px; text-align: center; }
+  .detail-row .detail-text { flex: 1; }
+  .detail-row .detail-label { font-weight: 600; }
+
+  .exclusion-ref {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.7rem; padding: 3px 8px; border-radius: 6px;
+    margin-top: 6px; text-decoration: none; transition: all 0.2s ease;
+  }
+
+  /* ===== NX TABLE ===== */
+  .nx-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.75rem; }
+  .nx-table th { padding: 7px 5px; text-align: center; font-size: 0.68rem; text-transform: uppercase; }
+  .nx-table td { padding: 7px 5px; text-align: center; }
+  .nx-table .plan-name { font-weight: 700; text-align: left; }
+  .nx-table .pct { font-size: clamp(1rem, 3vw, 1.2rem); font-weight: 900; }
+
+  /* ===== BANKS ===== */
+  .banks-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .bank-chip {
+    font-size: 0.65rem; font-weight: 600; padding: 3px 7px; border-radius: 6px;
+    transition: transform 0.15s ease;
+  }
+  .bank-chip:hover { transform: translateY(-1px); }
+
+  /* ===== SPECIAL BANNER ===== */
+  .special-banner {
+    margin: 10px; border-radius: 14px; padding: 14px;
+    text-align: center; position: relative; overflow: hidden;
+    transition: transform 0.25s ease;
+  }
+  .special-banner:hover { transform: translateY(-2px); }
+  .special-banner .shimmer {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    animation: shimmer 3s ease-in-out infinite; pointer-events: none;
+  }
+  .special-banner h3 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; position: relative; }
+  .special-banner .dates { font-size: clamp(1.1rem, 4vw, 1.3rem); font-weight: 800; margin: 5px 0; position: relative; }
+  .special-banner .desc { font-size: 0.78rem; opacity: 0.95; position: relative; }
+
+  /* ===== ALWAYS ON ===== */
+  .always-on {
+    margin: 10px; border-radius: 14px; padding: 12px 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .always-on:hover { transform: translateY(-2px); }
+  .always-on h3 { font-size: 0.82rem; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .always-on p { font-size: 0.78rem; }
+  .always-on .highlight { padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 0.75rem; }
+
+  /* ===== PATAGONIA ===== */
+  .pat-comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .pat-box {
+    border-radius: 10px; padding: 10px 6px; text-align: center;
+    transition: transform 0.2s ease;
+  }
+  .pat-box:hover { transform: scale(1.03); }
+  .pat-box .pat-pct { font-size: clamp(1.4rem, 6vw, 1.8rem); font-weight: 900; }
+  .pat-box .pat-label { font-size: 0.67rem; margin-top: 2px; }
+  .pat-box .pat-tope { font-size: 0.7rem; font-weight: 600; margin-top: 3px; }
+
+  /* ===== EXCLUSIONS ===== */
+  .exclusions-section {
+    margin: 14px 10px; border-radius: 14px; padding: 12px 14px; scroll-margin-top: 56px;
+  }
+  .exclusions-section h3 { font-size: 0.82rem; margin-bottom: 6px; }
+  .exclusions-section p { font-size: 0.75rem; line-height: 1.6; }
+
+  /* ===== NO PROMO ===== */
+  .no-promo {
+    border-radius: 14px; padding: 12px; text-align: center; font-size: 0.8rem;
+    border-left: 5px solid transparent; transition: transform 0.25s ease;
+  }
+  .no-promo:hover { transform: translateY(-2px); }
+
+  /* ===== FOOTER ===== */
+  .main-footer { text-align: center; padding: 18px 16px 28px; font-size: 0.72rem; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 360px) {
+    .day-nav a { padding: 6px 4px; font-size: 0.65rem; min-width: 34px; }
+    .pat-comparison { grid-template-columns: 1fr; }
+  }
+  @media (min-width: 480px) {
+    .main-header { padding: 28px 20px 20px; }
+    .main-header img { height: 85px; width: 85px; }
+    .always-on, .special-banner, .day-section, .exclusions-section { margin-left: 16px; margin-right: 16px; }
+    .promo-card { padding: 16px; }
+    .day-nav a { font-size: 0.78rem; padding: 8px 12px; min-width: 46px; max-width: 70px; }
+    .bank-chip { font-size: 0.7rem; padding: 4px 9px; }
+  }
+  @media (min-width: 768px) {
+    .main-header { padding: 32px 24px 22px; }
+    .main-header img { height: 90px; width: 90px; border-width: 4px; }
+    .day-nav { padding: 10px 16px; gap: 6px; }
+    .day-nav a { font-size: 0.82rem; padding: 8px 16px; max-width: 80px; }
+    .promo-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .promo-card.full-width { grid-column: 1 / -1; }
+    .day-section { margin: 18px 20px; }
+    .always-on, .special-banner, .exclusions-section { margin-left: 20px; margin-right: 20px; }
+    .detail-row { font-size: 0.82rem; }
+    .promo-card .promo-title { font-size: 0.95rem; }
+  }
+  @media (min-width: 1024px) {
+    .main-content { max-width: 900px; margin: 0 auto; }
+    .main-header img { height: 95px; width: 95px; }
+    .day-nav { max-width: 900px; margin-left: auto; margin-right: auto; border-radius: 0 0 14px 14px; }
+    .day-nav a { max-width: 90px; font-size: 0.85rem; }
+  }
+  @media (min-width: 1200px) { .main-content { max-width: 960px; } }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="main-header">
+  <img src="data:image/png;base64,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" alt="DISCO">
+  <div class="subtitle">Promociones Financieras</div>
+  <div class="badge">📅 Junio 2026</div>
+</header>
+
+<!-- STICKY NAV -->
+<nav class="day-nav">
+  <a href="#lun">LUN</a>
+  <a href="#mar" class="has-promo">MAR</a>
+  <a href="#mie">MIÉ</a>
+  <a href="#jue" class="has-promo">JUE</a>
+  <a href="#vie" class="has-promo">VIE</a>
+  <a href="#sab" class="has-promo">SÁB</a>
+  <a href="#dom" class="has-promo">DOM</a>
+</nav>
+
+<main class="main-content">
+
+<!-- ALWAYS ON: PLAN Z -->
+<div class="always-on anim-card" style="animation-delay:0.1s;">
+  <h3>🔸 Todos los días - Vigente todo el mes</h3>
+  <p>
+    <span class="highlight">PLAN Z</span> disponible con <b>Tarjeta Naranja X-Pura</b> en todas las secciones.
+    Canal: <b>Omnicanal</b> (presencial + online).
+  </p>
+  <p style="margin-top:6px;" class="warning-text">
+    ⚠️ NO incluye Naranja Visa ni Naranja MasterCard. Solo Naranja X-Pura.
+  </p>
+</div>
+
+<!-- SPECIAL BANNER -->
+<div class="special-banner anim-card" style="animation-delay:0.2s;">
+  <div class="shimmer"></div>
+  <h3>⚡ Promoción Especial Limitada</h3>
+  <div class="dates">20 al 27 de Junio</div>
+  <div class="desc">
+    <b>Corte Anticipado</b> en Plan Z y 1 Pago · Naranja X-Pura · Todas las secciones · Omnicanal
+  </div>
+</div>
+
+<!-- LUNES -->
+<section class="day-section" id="lun">
+  <div class="day-header"><div class="day-badge">Lunes</div><div class="day-info">Sin promociones bancarias adicionales</div></div>
+  <div class="no-promo anim-card" style="animation-delay:0.05s;">Solo aplica <span class="only-naranja">🔸 Plan Z · Naranja X-Pura</span></div>
+</section>
+
+<!-- MARTES -->
+<section class="day-section" id="mar">
+  <div class="day-header"><div class="day-badge">Martes</div><div class="day-info">5 promociones disponibles</div></div>
+  <div class="promo-cards-grid">
+    <div class="promo-card supervielle anim-card" style="animation-delay:0.1s;">
+      <span class="brand-tag supervielle">🏦 Banco Supervielle</span>
+      <div class="discount supervielle-c">25%</div>
+      <div class="promo-title">Descuento para Jubilados</div>
+      <div class="detail-row"><span class="icon">💳</span><span class="detail-text"><span class="detail-label">Tarjeta:</span> Visa Débito Supervielle</span></div>
+      <div class="detail-row"><span class="icon">👤</span><span class="detail-text"><span class="detail-label">Exclusivo:</span> Clientes que perciban su <b>jubilación</b> en el banco</span></div>
+      <div class="detail-row"><span class="icon">🏪</span><span class="detail-text"><span class="detail-label">Canal:</span> Presencial</span></div>
+      <div class="detail-row"><span class="icon">💰</span><span class="detail-text"><span class="detail-label">Tope:</span> $25.000 por cuenta/cliente</span></div>
+      <a href="#exclusiones" class="exclusion-ref">⚠️ Aplican exclusiones estándar</a>
+    </div>
+    <div class="promo-card hipotecario anim-card" style="animation-delay:0.15s;">
+      <span class="brand-tag hipotecario">🏦 Banco Hipotecario</span>
+      <div class="discount hipotecario-c">25%</div>
+      <div class="promo-title">Descuento con Débito</div>
+      <div class="detail-row"><span class="icon">💳</span><span class="detail-text"><span class="detail-label">Tarjeta:</span> Visa Débito</span></div>
+      <div class="detail-row"><span class="icon">📱</span><span class="detail-text"><span class="detail-label">Medio de pago:</span> MODO / App Hipotecario</span></div>
+      <div class="detail-row"><span class="icon">🏪</span><span class="detail-text"><span class="detail-label">Canal:</span> Presencial</span></div>
+      <div class="detail-row"><span class="icon">💰</span><span class="detail-text"><span class="detail-label">Tope:</span> $15.000 por cuenta/mes</span></div>
+      <a href="#exclusiones" class="exclusion-ref">⚠️ Aplican exclusiones estándar</a>
+    </div>
+    <div class="promo-card naranja full-width anim-card" style="animation-delay:0.2s;">
+      <span class="brand-tag naranja">🟠 Naranja X - Planes</span>
+      <div class="promo-title" style="margin-top:4px;">Descuentos según tu plan Naranja X</div>
+      <div class="detail-row"><span class="icon">💳</span><span class="detail-text"><span class="detail-label">Tarjeta:</span> Crédito/Débito NX Visa</span></div>
+      <div class="detail-row"><span class="icon">🌐</span><span class="detail-text"><span class="detail-label">Canal:</span> Omnicanal · Todas las secciones</span></div>
+      <table class="nx-table">
+        <thead><tr><th style="text-align:left;">Plan</th><th>Descuento</th><th>Tope semanal</th></tr></thead>
+        <tbody>
+          <tr><td class="plan-name">🔥 Épico</td><td><span class="pct">30%</span></td><td>$10.000</td></tr>
+          <tr><td class="plan-name">⚡ Turbo</td><td><span class="pct">25%</span></td><td>$8.000</td></tr>
+          <tr><td class="plan-name">✨ Inicial</td><td><span class="pct">20%</span></td><td>$3.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MIÉRCOLES -->
+<section class="day-section" id="mie">
+  <div class="day-header"><div class="day-badge">Miércoles</div><div class="day-info">Sin promociones bancarias adicionales</div></div>
+  <div class="no-promo anim-card" style="animation-delay:0.05s;">Solo aplica <span class="only-naranja">🔸 Plan Z · Naranja X-Pura</span></div>
+</section>
+
+<!-- JUEVES -->
+<section class="day-section" id="jue">
+  <div class="day-header"><div class="day-badge">Jueves</div><div class="day-info">2 promociones disponibles</div></div>
+  <div class="promo-cards-grid">
+    <div class="promo-card bancor anim-card" style="animation-delay:0.1s;">
+      <span class="brand-tag bancor">🏦 Banco de Córdoba</span>
+      <div class="discount bancor-c">15%</div>
+      <div class="promo-title">Descuento con Tarjeta de Crédito</div>
+      <div class="detail-row"><span class="icon">💳</span><span class="detail-text"><span class="detail-label">Tarjeta:</span> Crédito emitida por el banco</span></div>
+      <div class="detail-row"><span class="icon">🛒</span><span class="detail-text"><span class="detail-label">Secciones:</span> Todas</span></div>
+      <div class="detail-row"><span class="icon">🌐</span><span class="detail-text"><span class="detail-label">Canal:</span> Omnicanal</span></div>
+      <div class="detail-row"><span class="icon">ℹ️</span><span class="detail-text"><span class="detail-label">Nota:</span> Descuento aplicado <b>en línea de cajas</b></span></div>
+    </div>
+    <div class="promo-card amex anim-card" style="animation-delay:0.15s;">
+      <span class="brand-tag amex">💳 American Express</span>
+      <div class="discount amex-c" style="font-size:clamp(1.3rem,5vw,1.6rem);">CASHBACK</div>
+      <div class="promo-title">$100.000/mes · The Platinum Card</div>
+      <div class="detail-row"><span class="icon">🎯</span><span class="detail-text"><span class="detail-label">Condición:</span> Acumular compras por <b>$400.000 o más</b> en los jueves del mes</span></div>
+      <div class="detail-row"><span class="icon">🧾</span><span class="detail-text"><span class="detail-label">Acumulación:</span> Puede alcanzarse con un único ticket o con la suma de tickets de todos los jueves</span></div>
+      <div class="detail-row"><span class="icon">⭐</span><span class="detail-text"><span class="detail-label">Exclusivo:</span> Socios <b>The Platinum Card</b></span></div>
+      <div class="detail-row"><span class="icon">🌐</span><span class="detail-text"><span class="detail-label">Canal:</span> Omnicanal</span></div>
+      <div class="detail-row"><span class="icon">🔄</span><span class="detail-text"><span class="detail-label">Reintegro:</span> Reflejado dentro de los próximos <b>2 resúmenes</b></span></div>
+      <div class="amex-excl"><b>⚠️ Exclusiones AMEX:</b> Electro, Carnes, Bodegas La Rural, Rutini Wines, Leoncio Arizu, Chandon, Terrazas de los Andes, Valmont, Latitud 33, Catena Zapata, Mercier, Baron B, Escorihuela Gascón, Clos de los Siete, Álamos, El Enemigo, Brik y productos acordados por el gobierno.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VIERNES -->
+<section class="day-section" id="vie">
+  <div class="day-header"><div class="day-badge">Viernes</div><div class="day-info">1 promoción disponible</div></div>
+  <div class="promo-cards-grid">
+    <div class="promo-card modo full-width anim-card" style="animation-delay:0.1s;">
+      <span class="brand-tag modo">📱 MODO</span>
+      <div class="discount modo-c">20%</div>
+      <div class="promo-title">Descuento con MODO · Vie/Sáb/Dom</div>
+      <div class="detail-row"><span class="icon">🛒</span><span class="detail-text"><span class="detail-label">Mínimo de compra:</span> $100.000</span></div>
+      <div class="detail-row"><span class="icon">💰</span><span class="detail-text"><span class="detail-label">Tope:</span> $25.000 por banco/mes</span></div>
+      <div class="detail-row"><span class="icon">🏪</span><span class="detail-text"><span class="detail-label">Canal:</span> Presencial</span></div>
+      <div class="detail-row"><span class="icon">🏦</span><span class="detail-text"><span class="detail-label">Bancos adheridos:</span></span></div>
+      <div class="banks-grid">
+        <span class="bank-chip">Santander (Visa)</span><span class="bank-chip">Nación</span><span class="bank-chip">Galicia</span><span class="bank-chip">BBVA</span><span class="bank-chip">Macro</span><span class="bank-chip">Santa Fe</span><span class="bank-chip">Entre Ríos</span><span class="bank-chip">San Juan</span><span class="bank-chip">Santa Cruz</span><span class="bank-chip">ICBC</span><span class="bank-chip">YOY</span><span class="bank-chip">Supervielle</span><span class="bank-chip">Credicoop</span><span class="bank-chip">Ciudad</span><span class="bank-chip">BUEPP</span><span class="bank-chip">Bancor</span><span class="bank-chip">Comafi</span><span class="bank-chip">Columbia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SÁBADO -->
+<section class="day-section" id="sab">
+  <div class="day-header"><div class="day-badge">Sábado</div><div class="day-info">3 promociones · ¡Mejor día!</div></div>
+  <div class="promo-cards-grid">
+    <div class="promo-card modo anim-card" style="animation-delay:0.1s;">
+      <span class="brand-tag modo">📱 MODO</span>
+      <div class="discount modo-c">20%</div>
+      <div class="promo-title">Descuento con MODO · Vie/Sáb/Dom</div>
+      <div class="detail-row"><span class="icon">🛒</span><span class="detail-text"><span class="detail-label">Mínimo de compra:</span> $100.000</span></div>
+      <div class="detail-row"><span class="icon">💰</span><span class="detail-text"><span class="detail-label">Tope:</span> $25.000 por banco/mes</span></div>
+      <div class="detail-row"><span class="icon">🏪</span><span class="detail-text"><span class="detail-label">Canal:</span> Presencial</span></div>
+      <div class="detail-row" style="font-size:0.7rem;opacity:0.7;"><span class="icon">ℹ️</span><span class="detail-text">Mismos 18 bancos adheridos (ver detalle en Viernes)</span></div>
+    </div>
+    <div class="promo-card patagonia anim-card" style="animation-delay:0.15s;">
+      <span class="brand-tag patagonia">🏦 Banco Patagonia · Singular</span>
+      <div class="promo-title" style="margin-top:4px;">Visa Crédito · NFC / Contactless / MODO · Omnicanal</div>
+      <div class="pat-comparison">
+        <div class="pat-box"><div class="pat-pct">30%</div><div class="pat-label">Clientes <b>Singular</b></div><div class="pat-tope">Tope: $20.000/cuenta</div></div>
+        <div class="pat-box pat-box-alt"><div class="pat-pct">35%</div><div class="pat-label">Singular <b>Plan Sueldo</b><br>y <b>Jubilados</b></div><div class="pat-tope">Tope: $25.000/cuenta</div></div>
+      </div>
+      <a href="#exclusiones" class="exclusion-ref">⚠️ Aplican exclusiones estándar</a>
+    </div>
+  </div>
+</section>
+
+<!-- DOMINGO -->
+<section class="day-section" id="dom">
+  <div class="day-header"><div class="day-badge">Domingo</div><div class="day-info">1 promoción disponible</div></div>
+  <div class="promo-cards-grid">
+    <div class="promo-card modo full-width anim-card" style="animation-delay:0.1s;">
+      <span class="brand-tag modo">📱 MODO</span>
+      <div class="discount modo-c">20%</div>
+      <div class="promo-title">Descuento con MODO · Vie/Sáb/Dom</div>
+      <div class="detail-row"><span class="icon">🛒</span><span class="detail-text"><span class="detail-label">Mínimo de compra:</span> $100.000</span></div>
+      <div class="detail-row"><span class="icon">💰</span><span class="detail-text"><span class="detail-label">Tope:</span> $25.000 por banco/mes</span></div>
+      <div class="detail-row"><span class="icon">🏪</span><span class="detail-text"><span class="detail-label">Canal:</span> Presencial</span></div>
+      <div class="detail-row" style="font-size:0.7rem;opacity:0.7;"><span class="icon">ℹ️</span><span class="detail-text">Mismos 18 bancos adheridos (ver detalle en Viernes)</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXCLUSIONES -->
+<div class="exclusions-section anim-card" id="exclusiones" style="animation-delay:0.1s;">
+  <h3>⚠️ Exclusiones Estándar</h3>
+  <p>Aplica a: <b>Banco Supervielle</b>, <b>Banco Hipotecario</b> y <b>Banco Patagonia</b>.<br><br>Se excluye: Rubro <b>Electro</b>, <b>Carnes</b>, Bodegas <b>Chandon</b>, <b>La Rural</b>, <b>Terrazas de los Andes</b>, <b>Catena Zapata</b>, <b>Álamos</b>, <b>El Enemigo</b>, <b>Mercier</b>, <b>Baron B</b>, <b>Valmont</b>, <b>Latitud 33</b>, <b>Clos de los 7</b>, <b>Rutini</b>, <b>Escorihuela Gascón</b> y <b>Brik</b>.</p>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="main-footer">
+  <div class="loc">DISCO · Loc 583 · Villa Allende</div>
+  <div style="margin-top:4px;">Vigencia: Junio 2026</div>
+  <div style="margin-top:2px;">Información sujeta a cambios. Consultá condiciones en cada banco.</div>
+</footer>
+
+</body>
+</html>
